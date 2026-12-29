@@ -14,10 +14,13 @@ interface AppState {
   hydrated: boolean;
   uiLang: Lang;
   teacher: TeacherProfile;
+  /** Hide results for new screenings (validation study). */
+  studyMode: boolean;
   sessions: ScreeningSession[];
   currentId: string | null;
   setHydrated: (v: boolean) => void;
   setUiLang: (lang: Lang) => void;
+  setStudyMode: (v: boolean) => void;
   setTeacher: (t: Partial<TeacherProfile>) => void;
   upsertSession: (s: ScreeningSession) => void;
   setCurrent: (id: string | null) => void;
@@ -32,10 +35,12 @@ export const useApp = create<AppState>()(
       hydrated: false,
       uiLang: "en",
       teacher: emptyTeacher,
+      studyMode: false,
       sessions: [],
       currentId: null,
       setHydrated: (v) => set({ hydrated: v }),
       setUiLang: (uiLang) => set({ uiLang }),
+      setStudyMode: (studyMode) => set({ studyMode }),
       setTeacher: (t) => set({ teacher: { ...get().teacher, ...t } }),
       upsertSession: (s) =>
         set({
@@ -57,6 +62,7 @@ export const useApp = create<AppState>()(
       partialize: (s) => ({
         uiLang: s.uiLang,
         teacher: s.teacher,
+        studyMode: s.studyMode,
         sessions: s.sessions,
         currentId: s.currentId,
       }),

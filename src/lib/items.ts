@@ -4,7 +4,12 @@ function item(id: string, text: string, real: boolean, b: number, practice = fal
   return { id, text, real, a: 1, b, c: 0.5, d: 1, practice };
 }
 
-/** Original English bank for this pilot — not the official Stanford ROAR items. */
+/**
+ * Original English bank for this pilot — not the official Stanford ROAR items.
+ * Made-up words 01, 04, 07 and 18 were withdrawn in pilot-2026.2 because they are
+ * real or vulgar words. Their replacements have new ids (31 to 34) so that old and
+ * new answers cannot be mixed; withdrawn ids must not be used again.
+ */
 const ENGLISH: Item[] = [
   item("en-pr-1", "cat", true, -2.4, true),
   item("en-pr-2", "wug", false, -2.1, true),
@@ -48,13 +53,13 @@ const ENGLISH: Item[] = [
   item("en-r-35", "imagination", true, 2.0),
   item("en-r-36", "necessary", true, 1.8),
 
-  item("en-p-01", "lat", false, -2.2),
+  item("en-p-31", "wib", false, -2.2),
   item("en-p-02", "zim", false, -2.0),
   item("en-p-03", "fep", false, -1.9),
-  item("en-p-04", "gip", false, -1.8),
+  item("en-p-32", "jep", false, -1.8),
   item("en-p-05", "vun", false, -1.7),
   item("en-p-06", "keb", false, -1.6),
-  item("en-p-07", "norg", false, -1.3),
+  item("en-p-33", "zorm", false, -1.3),
   item("en-p-08", "blap", false, -1.2),
   item("en-p-09", "slibe", false, -0.6),
   item("en-p-10", "drant", false, -0.5),
@@ -65,7 +70,7 @@ const ENGLISH: Item[] = [
   item("en-p-15", "twess", false, 0.0),
   item("en-p-16", "framp", false, 0.1),
   item("en-p-17", "morkle", false, 0.4),
-  item("en-p-18", "tadger", false, 0.5),
+  item("en-p-34", "besker", false, 0.5),
   item("en-p-19", "trasket", false, 0.8),
   item("en-p-20", "blimber", false, 0.9),
   item("en-p-21", "gorfle", false, 1.0),

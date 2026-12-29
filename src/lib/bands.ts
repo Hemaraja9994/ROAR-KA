@@ -11,6 +11,7 @@ export function bandTitleKey(band: RiskBand): string {
   if (band === "typical") return "results.typicalT";
   if (band === "watch") return "results.watchT";
   if (band === "refer") return "results.referT";
+  if (band === "invalid") return "results.invT";
   return "results.incT";
 }
 
@@ -18,11 +19,12 @@ export function bandBodyKey(band: RiskBand): string {
   if (band === "typical") return "results.typicalB";
   if (band === "watch") return "results.watchB";
   if (band === "refer") return "results.referB";
+  if (band === "invalid") return "results.invB";
   return "results.incB";
 }
 
 export const INTERPRET_FLAGS: Array<{
-  band: Exclude<RiskBand, "inconclusive">;
+  band: Exclude<RiskBand, "inconclusive" | "invalid">;
   doKey: string;
   childKey: string;
   parentKey: string;

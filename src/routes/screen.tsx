@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import type { Grade, Lang, SchoolType, ScreeningSession, Sex } from "@/lib/types";
 import { LANGS, PROTOCOL_VERSION } from "@/lib/types";
+import { isStudyCode, normalizeStudyCode } from "@/lib/study-code";
 import { uid } from "@/lib/utils";
 
 export const Route = createFileRoute("/screen")({ component: ScreenForm });
@@ -20,6 +21,8 @@ function ScreenForm() {
   const teacher = useApp((s) => s.teacher);
   const setTeacher = useApp((s) => s.setTeacher);
   const upsert = useApp((s) => s.upsertSession);
+  const studyMode = useApp((s) => s.studyMode);
+  const setStudyMode = useApp((s) => s.setStudyMode);
   const navigate = useNavigate();
 
   const [childCode, setChildCode] = useState("");
@@ -33,9 +36,13 @@ function ScreenForm() {
   const [error, setError] = useState("");
 
   function start(demo = false) {
-    const name = demo ? t(uiLang, "common.demoChild") : childCode.trim();
+    const name = demo ? t(uiLang, "common.demoChild") : normalizeStudyCode(childCode);
     if (!demo && (!teacher.name.trim() || !teacher.school.trim() || !name || !age)) {
       setError(t(uiLang, "screen.needFields"));
+      return;
+    }
+    if (!demo && !isStudyCode(name)) {
+      setError(t(uiLang, "screen.badCode"));
       return;
     }
     if (!demo && !consent) {
@@ -65,7 +72,8 @@ function ScreenForm() {
         homeLanguage,
         medium,
       },
-      consent: demo ? true : consent,
+      consent: demo ? false : consent,
+      studyMode: demo ? false : studyMode,
       status: "practice",
       trials: [],
       practiceCorrect: 0,
@@ -144,7 +152,17 @@ function ScreenForm() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="cc">{t(uiLang, "screen.childName")}</Label>
-            <Input id="cc" value={childCode} onChange={(e) => setChildCode(e.target.value)} />
+            <Input
+              id="cc"
+              value={childCode}
+              onChange={(e) => setChildCode(e.target.value)}
+              placeholder="S01-3A-012"
+              maxLength={16}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+            />
+            <p className="mt-1.5 text-xs text-dust">{t(uiLang, "screen.codeHint")}</p>
           </div>
           <div>
             <Label htmlFor="age">{t(uiLang, "screen.age")}</Label>
@@ -222,6 +240,18 @@ function ScreenForm() {
             onChange={(e) => setConsent(e.target.checked)}
           />
           <span>{t(uiLang, "screen.consent")}</span>
+        </label>
+        <label className="mt-4 flex items-start gap-3 text-sm text-ink-soft">
+          <input
+            type="checkbox"
+            className="mt-1 size-4 accent-coral"
+            checked={studyMode}
+            onChange={(e) => setStudyMode(e.target.checked)}
+          />
+          <span>
+            <span className="font-medium text-ink">{t(uiLang, "screen.study")}</span>
+            <span className="mt-0.5 block text-xs text-dust">{t(uiLang, "screen.studyHint")}</span>
+          </span>
         </label>
       </Card>
 

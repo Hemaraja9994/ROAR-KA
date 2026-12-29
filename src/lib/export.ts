@@ -1,3 +1,4 @@
+import { accuracyOf, medianRt, tapRealShare } from "./scoring";
 import type { ScreeningSession } from "./types";
 import { round } from "./utils";
 
@@ -32,9 +33,26 @@ const HEADERS = [
   "se",
   "band",
   "notes",
+  "status",
+  "studyMode",
+  "practiceFirst",
+  "practiceCorrect",
+  "practiceRounds",
+  "medianRtMs",
+  "shareTappedReal",
+  "accuracyReal",
+  "accuracyMadeUp",
+  "invalidReason",
 ] as const;
 
+/** SE has no value before the first answer (and is stored as null). */
+function seText(se: number | null): string | number {
+  return typeof se === "number" && Number.isFinite(se) ? round(se, 4) : "";
+}
+
 function row(s: ScreeningSession): string {
+  const realItems = s.trials.filter((t) => t.real);
+  const madeUpItems = s.trials.filter((t) => !t.real);
   const vals = [
     s.id,
     s.protocolVersion,
@@ -55,11 +73,21 @@ function row(s: ScreeningSession): string {
     s.child.medium,
     s.consent,
     s.trials.length,
-    round(s.accuracy, 3),
-    round(s.theta, 3),
-    round(s.se, 3),
+    s.trials.length ? round(s.accuracy, 3) : "",
+    s.trials.length ? round(s.theta, 3) : "",
+    seText(s.se),
     s.band,
     s.notes,
+    s.status,
+    s.studyMode ?? false,
+    s.practiceFirst ?? "",
+    s.practiceCorrect,
+    s.practiceRounds ?? "",
+    s.trials.length ? Math.round(medianRt(s.trials)) : "",
+    s.trials.length ? round(tapRealShare(s.trials), 3) : "",
+    realItems.length ? round(accuracyOf(realItems), 3) : "",
+    madeUpItems.length ? round(accuracyOf(madeUpItems), 3) : "",
+    s.invalidReason ?? "",
   ];
   return vals.map(csvEscape).join(",");
 }
@@ -78,10 +106,25 @@ export function downloadText(filename: string, text: string, mime = "text/csv") 
   URL.revokeObjectURL(url);
 }
 
+export function trialLogName(s: ScreeningSession): string {
+  const code = s.child.code.replace(/[^\p{L}\p{M}\p{N}-]+/gu, "_");
+  return `${code}-${s.testLang}-${(s.completedAt ?? s.createdAt).slice(0, 10)}-trials.csv`;
+}
+
 export function trialLog(s: ScreeningSession): string {
-  const h = "index,itemId,text,real,responseReal,correct,rtMs,thetaAfter,seAfter";
+  // Repeated on every row, so rows from different children can never be mixed up.
+  const who = [
+    s.id,
+    csvEscape(s.child.code),
+    s.testLang,
+    s.child.grade,
+    s.completedAt ?? s.createdAt,
+    s.protocolVersion,
+  ];
+  const h = "sessionId,childCode,testLang,grade,testedAt,protocolVersion,index,itemId,text,real,responseReal,correct,rtMs,thetaAfter,seAfter";
   const lines = s.trials.map((t) =>
     [
+      ...who,
       t.index,
       t.itemId,
       csvEscape(t.text),
