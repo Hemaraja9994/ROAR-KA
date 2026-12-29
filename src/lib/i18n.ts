@@ -29,8 +29,7 @@ const en = {
   "home.how3t": "Get a classroom flag",
   "home.how3b": "Typical, Watch, or Refer — a screen, never a diagnosis.",
   "home.keep": "On this device only",
-  "home.keepBody":
-    "Names and scores stay in this browser until you export. Nothing is uploaded. Export a CSV for the research team when you are ready.",
+  "home.keepBody": "Study codes and scores stay in this browser until you export. Nothing is uploaded. Export a CSV for the research team when you are ready.",
   "home.notDx":
     "This is a brief screening, not a diagnosis of dyslexia or specific learning disability.",
   "home.credit":
@@ -49,7 +48,8 @@ const en = {
   "screen.schoolType": "School type",
   "screen.className": "Class / section",
   "screen.child": "Child",
-  "screen.childName": "Name or code (no full address)",
+  "screen.childName": "Study code (no names)",
+  "screen.codeHint": "Example: S01-3A-012. Capital letters, digits and hyphens, with at least two digits. Keep the list that links codes to names on paper, locked away.",
   "screen.age": "Age (years)",
   "screen.grade": "Grade",
   "screen.sex": "Sex (optional)",
@@ -57,11 +57,13 @@ const en = {
   "screen.medium": "Medium of instruction",
   "screen.testLang": "Language of this test",
   "screen.testLangHint": "Use the language the child is learning to read in.",
-  "screen.consent":
-    "School / parent consent is obtained for this pilot screening and for storing the result on this device.",
+  "screen.consent": "Written consent of the parent or guardian has been obtained for this screening and for storing the result on this device. Permission from the school alone is not enough.",
+  "screen.study": "Study mode: hide the result",
+  "screen.studyHint": "For the validation study. The flag and scores are not shown on this device. They appear only in the exported file.",
   "screen.start": "Begin practice",
   "screen.needConsent": "Consent is required before starting.",
   "screen.needFields": "Teacher, school, child code, age and grade are required.",
+  "screen.badCode": "Enter a study code such as S01-3A-012, not a name.",
   "type.government": "Government",
   "type.aided": "Aided",
   "type.private": "Private",
@@ -82,6 +84,11 @@ const en = {
   "test.practiceLead":
     "Show the child: some words are real, some are made up. There is no reading aloud. Tap to answer. Four practice items with feedback.",
   "test.begin": "Start the test",
+  "test.repeatT": "Let us practise once more",
+  "test.repeatB": "All four practice words must be right in one round before the test starts. Explain Real and Made-up again in the child’s own language, then repeat.",
+  "test.repeat": "Repeat practice",
+  "test.failT": "Stop here for today",
+  "test.failB": "The child could not complete the practice in three rounds, so the test was not started. This is not a reading result. Thank the child, and try again on another day.",
   "test.testing": "Screening",
   "test.real": "Real word",
   "test.pseudo": "Made-up word",
@@ -117,6 +124,11 @@ const en = {
   "results.incT": "Inconclusive",
   "results.incB":
     "Too few items or too much uncertainty. Repeat on another day, or switch to a quieter space.",
+  "results.invT": "Invalid test — repeat",
+  "results.invB": "The taps were almost all on one button, or too fast for the words to be read. This test says nothing about the child’s reading.",
+  "results.lowAcc": "Accuracy was close to guessing. This can mean severe reading difficulty, or that the child did not understand or attend. Check understanding and repeat the test once before acting on this flag.",
+  "results.hiddenT": "Saved — result hidden",
+  "results.hiddenB": "This screening was done in study mode, so the flag and scores are not shown here. Do not open the exported file before the reading assessment is complete.",
   "results.notes": "Teacher notes",
   "results.notesPh": "Observation: guesses, avoids print, letter confusion, family history…",
   "results.print": "Print report",
@@ -164,14 +176,14 @@ const en = {
     "Do not tell the family “your child has dyslexia.” Do not hold the child back a year on this flag alone.",
   "interpret.incDo":
     "Repeat on another day in a quieter space. If the child was unwell, wait. If it happens twice, treat as Watch.",
+  "interpret.invDo": "Explain Real and Made-up again and repeat on another day. If the test is invalid a second time, do not use the screen; ask the special educator or SLP to look at the child’s reading individually.",
   "interpret.sayTitle": "Words that help",
   "interpret.doTitle": "What you do next",
   "interpret.thetaTitle": "The number θ, in plain language",
   "interpret.thetaBody":
     "θ (theta) is a compact score of silent word recognition, usually between about −3 and +3. Zero is average for this item bank. Higher is stronger. The flag already translates the number for the classroom — you do not need to explain θ to parents.",
   "interpret.seTitle": "Precision (SE)",
-  "interpret.seBody":
-    "SE is how unsure the computer still is. Below about 0.40 is tight enough for this pilot. A large SE with few items often becomes Inconclusive — repeat rather than refer.",
+  "interpret.seBody": "SE is how unsure the computer still is. In this pilot every test has 24 words, and the SE cannot go below about 0.70, so treat θ as approximate. A child near a cut-off could fall on either side if tested again.",
   "interpret.slowTitle": "Slow but mostly correct",
   "interpret.slowBody":
     "The child may know the words but tire or hesitate. Note “slow, careful” in teacher notes. Still follow the flag. Extra time in class is kind; do not rush the next screen.",
@@ -210,11 +222,9 @@ const en = {
   "protocol.s2b":
     "“You will see a word. If it is a real word in this language, tap Real. If it is made up, tap Made-up. You do not have to say it.”",
   "protocol.s3t": "3. Practice",
-  "protocol.s3b":
-    "Four items with feedback. If the child is lost, repeat the practice once. Then start the test — no more feedback.",
+  "protocol.s3b": "Four items with feedback. All four must be right in one round. If not, the app repeats the practice, up to three rounds. Then the test starts — no more feedback.",
   "protocol.s4t": "4. During the test",
-  "protocol.s4b":
-    "Do not read the word. Do not nod. Encourage “just try”. The computer chooses the next word. 20–24 items.",
+  "protocol.s4b": "Do not read the word. Do not nod. Encourage “just try”. The computer chooses the next word. 24 items.",
   "protocol.s5t": "5. After",
   "protocol.s5b":
     "Read the flag with the child out of earshot. Typical / Watch / Refer. Add notes. Export for the research file. Tell families this is a screen, not a label.",
@@ -229,7 +239,7 @@ const en = {
   "about.title": "Credits and research",
   "about.frame": "The scientific frame",
   "about.frameBody":
-    "ROAR (Rapid Online Assessment of Reading) is a silent lexical-decision measure of single-word reading. ROAR-CAT uses item response theory and computerized adaptive testing so a few minutes of items can match a much longer random test. This app keeps that frame: real vs made-up words, EAP ability estimates, Maximum Fisher Information selection, and a classroom-usable stop rule.",
+    "ROAR (Rapid Online Assessment of Reading) is a silent lexical-decision measure of single-word reading. ROAR-CAT uses item response theory and computerized adaptive testing so a few minutes of items can match a much longer random test. This app keeps that frame: real vs made-up words, EAP ability estimates, Maximum Fisher Information selection, and a fixed length of 24 words.",
   "about.cite": "Please cite the original work",
   "about.jscat":
     "jsCAT library: Wanjing Anya Ma, Emily Judith Arteaga Garcia, Jason D. Yeatman, Adam Richie-Halford — yeatmanlab/jsCAT (MIT).",
@@ -297,8 +307,7 @@ const kn: Record<Key, string> = {
   "home.how3t": "ತರಗತಿ ಸೂಚನೆ",
   "home.how3b": "ಸಾಮಾನ್ಯ / ಗಮನಿಸಿ / ಕಳುಹಿಸಿ — ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ.",
   "home.keep": "ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ",
-  "home.keepBody":
-    "ಹೆಸರು ಮತ್ತು ಅಂಕಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ. ನೀವು CSV ರಫ್ತು ಮಾಡುವವರೆಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+  "home.keepBody": "ಅಧ್ಯಯನ ಸಂಕೇತ ಮತ್ತು ಅಂಕಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ. ನೀವು CSV ರಫ್ತು ಮಾಡುವವರೆಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
   "home.notDx": "ಇದು ಸಂಕ್ಷಿಪ್ತ ಪರೀಕ್ಷೆ ಮಾತ್ರ; ಡಿಸ್ಲೆಕ್ಸಿಯಾ ಅಥವಾ ಕಲಿಕಾ ನ್ಯೂನತೆಯ ರೋಗನಿರ್ಣಯವಲ್ಲ.",
   "home.credit":
     "ಚೌಕಟ್ಟು: Ma ಮತ್ತು ಇತರರು (2025) ROAR-CAT ಹಾಗೂ jsCAT (Yeatman Lab). ಕರ್ನಾಟಕ ಭಾಷಾ ರೂಪಾಂತರ: ಬೆಂಗಳೂರು ಶಾಲಾ ಪರೀಕ್ಷೆ.",
@@ -316,7 +325,8 @@ const kn: Record<Key, string> = {
   "screen.schoolType": "ಶಾಲೆಯ ಬಗೆ",
   "screen.className": "ತರಗತಿ / ವಿಭಾಗ",
   "screen.child": "ಮಗು",
-  "screen.childName": "ಹೆಸರು ಅಥವಾ ಸಂಕೇತ (ಪೂರ್ಣ ವಿಳಾಸ ಬೇಡ)",
+  "screen.childName": "ಅಧ್ಯಯನ ಸಂಕೇತ (ಹೆಸರು ಬೇಡ)",
+  "screen.codeHint": "ಉದಾಹರಣೆ: S01-3A-012. ಇಂಗ್ಲಿಷ್ ದೊಡ್ಡ ಅಕ್ಷರ, ಅಂಕಿ ಮತ್ತು ಅಡ್ಡಗೆರೆ ಮಾತ್ರ; ಕನಿಷ್ಠ ಎರಡು ಅಂಕಿ ಇರಲಿ. ಸಂಕೇತ ಮತ್ತು ಹೆಸರಿನ ಪಟ್ಟಿಯನ್ನು ಕಾಗದದಲ್ಲಿ ಬರೆದು ಬೀಗ ಹಾಕಿ ಇಡಿ.",
   "screen.age": "ವಯಸ್ಸು (ವರ್ಷ)",
   "screen.grade": "ತರಗತಿ",
   "screen.sex": "ಲಿಂಗ (ಐಚ್ಛಿಕ)",
@@ -324,11 +334,13 @@ const kn: Record<Key, string> = {
   "screen.medium": "ಬೋಧನಾ ಮಾಧ್ಯಮ",
   "screen.testLang": "ಈ ಪರೀಕ್ಷೆಯ ಭಾಷೆ",
   "screen.testLangHint": "ಮಗು ಓದಲು ಕಲಿಯುತ್ತಿರುವ ಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
-  "screen.consent":
-    "ಈ ಪೈಲಟ್ ಪರೀಕ್ಷೆಗೆ ಶಾಲೆ / ಪೋಷಕರ ಒಪ್ಪಿಗೆ ಇದೆ; ಫಲಿತಾಂಶ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಯಬಹುದು.",
+  "screen.consent": "ಈ ಪರೀಕ್ಷೆಗೆ ಮತ್ತು ಫಲಿತಾಂಶವನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಪೋಷಕರ ಲಿಖಿತ ಒಪ್ಪಿಗೆ ಪಡೆಯಲಾಗಿದೆ. ಶಾಲೆಯ ಅನುಮತಿ ಮಾತ್ರ ಸಾಲದು.",
+  "screen.study": "ಅಧ್ಯಯನ ವಿಧಾನ: ಫಲಿತಾಂಶ ಮರೆಮಾಡಿ",
+  "screen.studyHint": "ಮೌಲ್ಯೀಕರಣ ಅಧ್ಯಯನಕ್ಕಾಗಿ. ಸೂಚನೆ ಮತ್ತು ಅಂಕಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ. ರಫ್ತು ಮಾಡಿದ ಕಡತದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ.",
   "screen.start": "ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಿ",
   "screen.needConsent": "ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಬೇಕು.",
   "screen.needFields": "ಶಿಕ್ಷಕ, ಶಾಲೆ, ಮಗುವಿನ ಸಂಕೇತ, ವಯಸ್ಸು ಮತ್ತು ತರಗತಿ ಅಗತ್ಯ.",
+  "screen.badCode": "ಹೆಸರು ಬೇಡ. S01-3A-012 ರೀತಿಯ ಅಧ್ಯಯನ ಸಂಕೇತ ಬರೆಯಿರಿ.",
   "type.government": "ಸರ್ಕಾರಿ",
   "type.aided": "ಅನುದಾನಿತ",
   "type.private": "ಖಾಸಗಿ",
@@ -349,6 +361,11 @@ const kn: Record<Key, string> = {
   "test.practiceLead":
     "ಮಗುವಿಗೆ ಹೇಳಿ: ಕೆಲವು ಪದಗಳು ನಿಜ, ಕೆಲವು ಕಲ್ಪಿತ. ಗಟ್ಟಿಯಾಗಿ ಓದಬೇಕಾಗಿಲ್ಲ. ನಾಲ್ಕು ಅಭ್ಯಾಸ ಪದಗಳು.",
   "test.begin": "ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ",
+  "test.repeatT": "ಇನ್ನೊಮ್ಮೆ ಅಭ್ಯಾಸ ಮಾಡೋಣ",
+  "test.repeatB": "ಪರೀಕ್ಷೆ ಆರಂಭಿಸಲು ಒಂದೇ ಸುತ್ತಿನಲ್ಲಿ ನಾಲ್ಕೂ ಪದಗಳು ಸರಿಯಾಗಬೇಕು. ನಿಜ ಮತ್ತು ಕಲ್ಪಿತ ಪದ ಎಂದರೇನು ಎಂದು ಮಗುವಿನ ಭಾಷೆಯಲ್ಲಿ ಮತ್ತೆ ವಿವರಿಸಿ, ನಂತರ ಅಭ್ಯಾಸ ಮಾಡಿಸಿ.",
+  "test.repeat": "ಮತ್ತೆ ಅಭ್ಯಾಸ",
+  "test.failT": "ಇಂದಿಗೆ ಇಲ್ಲಿಗೆ ನಿಲ್ಲಿಸಿ",
+  "test.failB": "ಮೂರು ಸುತ್ತುಗಳಲ್ಲಿ ಅಭ್ಯಾಸ ಪೂರ್ಣವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಪರೀಕ್ಷೆ ಆರಂಭಿಸಿಲ್ಲ. ಇದು ಓದಿನ ಫಲಿತಾಂಶವಲ್ಲ. ಮಗುವಿಗೆ ಧನ್ಯವಾದ ಹೇಳಿ, ಬೇರೆ ದಿನ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "test.testing": "ಪರೀಕ್ಷೆ",
   "test.real": "ನಿಜವಾದ ಪದ",
   "test.pseudo": "ಕಲ್ಪಿತ ಪದ",
@@ -383,6 +400,11 @@ const kn: Record<Key, string> = {
     "ಪೂರ್ಣ ಓದು / ಭಾಷಾ ಪರೀಕ್ಷೆ (ವಿಶೇಷ ಶಿಕ್ಷಕ / ವಾಕ್-ಭಾಷಾ ತಜ್ಞ) ಬೇಕಾಗಬಹುದು. ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ.",
   "results.incT": "ಅನಿಶ್ಚಿತ",
   "results.incB": "ಪದಗಳು ಕಡಿಮೆ ಅಥವಾ ಅನಿಶ್ಚಿತತೆ ಹೆಚ್ಚು. ಬೇರೆ ದಿನ ಮತ್ತೆ ನಡೆಸಿ.",
+  "results.invT": "ಅಮಾನ್ಯ ಪರೀಕ್ಷೆ — ಮತ್ತೆ ನಡೆಸಿ",
+  "results.invB": "ಬಹುತೇಕ ಒಂದೇ ಗುಂಡಿಯನ್ನು ಒತ್ತಲಾಗಿದೆ, ಅಥವಾ ಪದ ಓದಲು ಸಾಧ್ಯವಾಗದಷ್ಟು ವೇಗವಾಗಿ ಒತ್ತಲಾಗಿದೆ. ಈ ಪರೀಕ್ಷೆಯಿಂದ ಮಗುವಿನ ಓದಿನ ಬಗ್ಗೆ ಏನೂ ತಿಳಿಯುವುದಿಲ್ಲ.",
+  "results.lowAcc": "ಸರಿ ಉತ್ತರಗಳು ಊಹೆಯ ಮಟ್ಟಕ್ಕೆ ಹತ್ತಿರವಿವೆ. ಓದಿನಲ್ಲಿ ತೀವ್ರ ತೊಂದರೆ ಇರಬಹುದು, ಅಥವಾ ಮಗುವಿಗೆ ಅರ್ಥವಾಗದೆ ಇರಬಹುದು ಇಲ್ಲವೇ ಗಮನ ಇಲ್ಲದಿರಬಹುದು. ಈ ಸೂಚನೆಯಂತೆ ನಡೆಯುವ ಮೊದಲು ಅರ್ಥವಾಗಿದೆಯೇ ಎಂದು ನೋಡಿ, ಒಮ್ಮೆ ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ.",
+  "results.hiddenT": "ಉಳಿಸಲಾಗಿದೆ — ಫಲಿತಾಂಶ ಮರೆಮಾಡಲಾಗಿದೆ",
+  "results.hiddenB": "ಈ ಪರೀಕ್ಷೆಯನ್ನು ಅಧ್ಯಯನ ವಿಧಾನದಲ್ಲಿ ನಡೆಸಲಾಗಿದೆ. ಆದ್ದರಿಂದ ಸೂಚನೆ ಮತ್ತು ಅಂಕಗಳನ್ನು ಇಲ್ಲಿ ತೋರಿಸುವುದಿಲ್ಲ. ಓದಿನ ಮೌಲ್ಯಮಾಪನ ಮುಗಿಯುವ ಮೊದಲು ರಫ್ತು ಮಾಡಿದ ಕಡತವನ್ನು ತೆರೆಯಬೇಡಿ.",
   "results.notes": "ಶಿಕ್ಷಕರ ಟಿಪ್ಪಣಿ",
   "results.notesPh": "ಗಮನ: ಊಹೆ, ಅಕ್ಷರ ಗೊಂದಲ, ಕುಟುಂಬ ಇತಿಹಾಸ…",
   "results.print": "ವರದಿ ಮುದ್ರಿಸಿ",
@@ -430,14 +452,14 @@ const kn: Record<Key, string> = {
     "ಕುಟುಂಬಕ್ಕೆ «ನಿಮ್ಮ ಮಗುವಿಗೆ ಡಿಸ್ಲೆಕ್ಸಿಯಾ ಇದೆ» ಎಂದು ಹೇಳಬೇಡಿ. ಈ ಸೂಚನೆಯಿಂದಲೇ ಒಂದು ವರ್ಷ ಹಿಂದೆ ಇಡಬೇಡಿ.",
   "interpret.incDo":
     "ಶಾಂತ ಸ್ಥಳದಲ್ಲಿ ಬೇರೆ ದಿನ ಮತ್ತೆ ನಡೆಸಿ. ಮಗು ಅಸ್ವಸ್ಥವಾಗಿದ್ದರೆ ಕಾಯಿರಿ. ಎರಡು ಬಾರಿ ಆದರೆ «ಗಮನಿಸಿ» ಎಂದು ನಡೆಸಿ.",
+  "interpret.invDo": "ನಿಜ ಮತ್ತು ಕಲ್ಪಿತ ಪದಗಳನ್ನು ಮತ್ತೆ ವಿವರಿಸಿ, ಬೇರೆ ದಿನ ಪರೀಕ್ಷೆ ನಡೆಸಿ. ಎರಡನೇ ಬಾರಿಯೂ ಅಮಾನ್ಯವಾದರೆ ಈ ಪರೀಕ್ಷೆಯನ್ನು ಬಳಸಬೇಡಿ; ವಿಶೇಷ ಶಿಕ್ಷಕ ಅಥವಾ SLP ಮಗುವಿನ ಓದನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ನೋಡಲಿ.",
   "interpret.sayTitle": "ಸಹಾಯಕ ಮಾತುಗಳು",
   "interpret.doTitle": "ಮುಂದೆ ನೀವು ಮಾಡುವುದು",
   "interpret.thetaTitle": "θ ಸಂಖ್ಯೆ — ಸರಳ ಭಾಷೆಯಲ್ಲಿ",
   "interpret.thetaBody":
     "θ (ಥೀಟಾ) ಮೌನ ಪದ ಗುರುತಿಸುವಿಕೆಯ ಸಂಕ್ಷಿಪ್ತ ಅಂಕ, ಸಾಮಾನ್ಯವಾಗಿ −೩ ರಿಂದ +೩. ಸೊನ್ನೆ ಈ ಪದಸಂಪುಟದ ಸರಾಸರಿ. ಹೆಚ್ಚಿದರೆ ಉತ್ತಮ. ಸೂಚನೆಯೇ ತರಗತಿಗೆ ಅನುವಾದ — ಪೋಷಕರಿಗೆ θ ವಿವರಿಸಬೇಕಾಗಿಲ್ಲ.",
   "interpret.seTitle": "ನಿಖರತೆ (SE)",
-  "interpret.seBody":
-    "SE ಎಂದರೆ ಕಂಪ್ಯೂಟರ್ ಇನ್ನೂ ಎಷ್ಟು ಅನಿಶ್ಚಿತ. ಸುಮಾರು ೦.೪೦ಕ್ಕಿಂತ ಕಡಿಮೆ ಈ ಪೈಲಟ್‌ಗೆ ಸಾಕು. ಕಡಿಮೆ ಪದಗಳು + ದೊಡ್ಡ SE = ಅನಿಶ್ಚಿತ — ಕಳುಹಿಸುವ ಬದಲು ಮತ್ತೆ ನಡೆಸಿ.",
+  "interpret.seBody": "SE ಎಂದರೆ ಕಂಪ್ಯೂಟರ್ ಇನ್ನೂ ಎಷ್ಟು ಅನಿಶ್ಚಿತ ಎಂಬುದು. ಈ ಪೈಲಟ್‌ನಲ್ಲಿ ಪ್ರತಿ ಪರೀಕ್ಷೆಗೆ ೨೪ ಪದಗಳು; SE ಸುಮಾರು ೦.೭೦ಕ್ಕಿಂತ ಕಡಿಮೆಯಾಗಲು ಸಾಧ್ಯವಿಲ್ಲ. ಆದ್ದರಿಂದ θ ಅಂದಾಜು ಮಾತ್ರ. ಗಡಿಯ ಹತ್ತಿರವಿರುವ ಮಗು ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿದಾಗ ಬೇರೆ ಸೂಚನೆ ಪಡೆಯಬಹುದು.",
   "interpret.slowTitle": "ನಿಧಾನ ಆದರೆ ಹೆಚ್ಚು ಸರಿ",
   "interpret.slowBody":
     "ಪದ ಗೊತ್ತಿರಬಹುದು, ಆದರೆ ಆಯಾಸ ಅಥವಾ ಹಿಂಜರಿಕೆ. ಟಿಪ್ಪಣಿಯಲ್ಲಿ «ನಿಧಾನ, ಜಾಗರೂಕ» ಬರೆಯಿರಿ. ಸೂಚನೆಯನ್ನು ಅನುಸರಿಸಿ. ಮುಂದಿನ ಪರೀಕ್ಷೆಯನ್ನು ಆತುರಪಡಿಸಬೇಡಿ.",
@@ -475,9 +497,9 @@ const kn: Record<Key, string> = {
   "protocol.s2b":
     "«ಪದ ಕಾಣುತ್ತದೆ. ನಿಜವಾದ ಪದವಾದರೆ ನಿಜ ಒತ್ತಿ. ಕಲ್ಪಿತವಾದರೆ ಕಲ್ಪಿತ ಒತ್ತಿ. ಹೇಳಬೇಕಾಗಿಲ್ಲ.»",
   "protocol.s3t": "೩. ಅಭ್ಯಾಸ",
-  "protocol.s3b": "ನಾಲ್ಕು ಪದಗಳು ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ. ಅರ್ಥವಾಗದಿದ್ದರೆ ಒಮ್ಮೆ ಮತ್ತೆ. ನಂತರ ಪರೀಕ್ಷೆ — ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ.",
+  "protocol.s3b": "ನಾಲ್ಕು ಪದಗಳು ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ. ಒಂದೇ ಸುತ್ತಿನಲ್ಲಿ ನಾಲ್ಕೂ ಸರಿಯಾಗಬೇಕು. ಇಲ್ಲದಿದ್ದರೆ ಅಭ್ಯಾಸ ಮತ್ತೆ ಬರುತ್ತದೆ, ಗರಿಷ್ಠ ಮೂರು ಸುತ್ತು. ನಂತರ ಪರೀಕ್ಷೆ — ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ.",
   "protocol.s4t": "೪. ಪರೀಕ್ಷೆಯಲ್ಲಿ",
-  "protocol.s4b": "ಪದ ಓದಬೇಡಿ. ತಲೆ ಅಲ್ಲಾಡಿಸಬೇಡಿ. «ಪ್ರಯತ್ನಿಸು» ಎನ್ನಬಹುದು. ೨೦–೨೪ ಪದಗಳು.",
+  "protocol.s4b": "ಪದ ಓದಬೇಡಿ. ತಲೆ ಅಲ್ಲಾಡಿಸಬೇಡಿ. «ಪ್ರಯತ್ನಿಸು» ಎನ್ನಬಹುದು. ೨೪ ಪದಗಳು.",
   "protocol.s5t": "೫. ನಂತರ",
   "protocol.s5b":
     "ಮಗುವಿನ ಹತ್ತಿರವಿಲ್ಲದೆ ಸೂಚನೆ ಓದಿ. ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ. ಸಂಶೋಧನೆಗೆ CSV ರಫ್ತು ಮಾಡಿ. ಇದು ಲೇಬಲ್ ಅಲ್ಲ ಎಂದು ತಿಳಿಸಿ.",
@@ -558,8 +580,7 @@ const hi: Record<Key, string> = {
   "home.how3t": "कक्षा संकेत",
   "home.how3b": "सामान्य / निगरानी / भेजें — यह निदान नहीं है।",
   "home.keep": "केवल इस उपकरण पर",
-  "home.keepBody":
-    "नाम और अंक इस ब्राउज़र में रहते हैं। जब तैयार हों, शोध टीम के लिए CSV निर्यात करें।",
+  "home.keepBody": "अध्ययन कोड और अंक इस ब्राउज़र में रहते हैं। जब तैयार हों, शोध टीम के लिए CSV निर्यात करें।",
   "home.notDx": "यह संक्षिप्त जाँच है, डिस्लेक्सिया या अधिगम अक्षमता का निदान नहीं।",
   "home.credit":
     "ढाँचा: Ma एवं अन्य (2025) ROAR-CAT तथा jsCAT (Yeatman Lab)। कर्नाटक भाषा रूपांतर: बेंगलूरु स्कूल जाँच।",
@@ -577,7 +598,8 @@ const hi: Record<Key, string> = {
   "screen.schoolType": "स्कूल का प्रकार",
   "screen.className": "कक्षा / अनुभाग",
   "screen.child": "बच्चा",
-  "screen.childName": "नाम या कोड (पूरा पता नहीं)",
+  "screen.childName": "अध्ययन कोड (नाम नहीं)",
+  "screen.codeHint": "उदाहरण: S01-3A-012। केवल अंग्रेज़ी के बड़े अक्षर, अंक और हाइफ़न; कम से कम दो अंक हों। कोड और नाम की सूची काग़ज़ पर, ताले में रखें।",
   "screen.age": "आयु (वर्ष)",
   "screen.grade": "कक्षा",
   "screen.sex": "लिंग (वैकल्पिक)",
@@ -585,11 +607,13 @@ const hi: Record<Key, string> = {
   "screen.medium": "शिक्षा का माध्यम",
   "screen.testLang": "इस जाँच की भाषा",
   "screen.testLangHint": "जिस भाषा में बच्चा पढ़ना सीख रहा है वही चुनें।",
-  "screen.consent":
-    "इस पायलट जाँच के लिए स्कूल / अभिभावक सहमति है; परिणाम इस उपकरण पर रह सकता है।",
+  "screen.consent": "इस जाँच और परिणाम को इस उपकरण पर रखने के लिए माता-पिता या अभिभावक की लिखित सहमति ली गई है। केवल स्कूल की अनुमति पर्याप्त नहीं है।",
+  "screen.study": "अध्ययन मोड: परिणाम छिपाएँ",
+  "screen.studyHint": "सत्यापन अध्ययन के लिए। संकेत और अंक इस उपकरण पर नहीं दिखेंगे। वे केवल निर्यात की गई फ़ाइल में होंगे।",
   "screen.start": "अभ्यास शुरू करें",
   "screen.needConsent": "शुरू करने से पहले सहमति आवश्यक है।",
   "screen.needFields": "शिक्षक, स्कूल, बच्चे का कोड, आयु और कक्षा आवश्यक हैं।",
+  "screen.badCode": "नाम नहीं, S01-3A-012 जैसा अध्ययन कोड लिखें।",
   "type.government": "सरकारी",
   "type.aided": "सहायता-प्राप्त",
   "type.private": "निजी",
@@ -610,6 +634,11 @@ const hi: Record<Key, string> = {
   "test.practiceLead":
     "बच्चे से कहें: कुछ शब्द असली हैं, कुछ बनावटी। ज़ोर से नहीं पढ़ना। चार अभ्यास शब्द।",
   "test.begin": "जाँच शुरू करें",
+  "test.repeatT": "एक बार और अभ्यास करें",
+  "test.repeatB": "जाँच शुरू करने के लिए एक ही दौर में चारों शब्द सही होने चाहिए। असली और बनावटी शब्द का अर्थ बच्चे की भाषा में फिर समझाएँ, फिर दोहराएँ।",
+  "test.repeat": "अभ्यास दोहराएँ",
+  "test.failT": "आज यहीं रुकें",
+  "test.failB": "तीन दौर में अभ्यास पूरा नहीं हुआ, इसलिए जाँच शुरू नहीं की गई। यह पढ़ने का परिणाम नहीं है। बच्चे को धन्यवाद दें और किसी और दिन फिर प्रयास करें।",
   "test.testing": "जाँच",
   "test.real": "असली शब्द",
   "test.pseudo": "बनावटी शब्द",
@@ -644,6 +673,11 @@ const hi: Record<Key, string> = {
     "पूर्ण पठन / भाषा आकलन (विशेष शिक्षक / वाक्-भाषा विशेषज्ञ) की आवश्यकता हो सकती है। यह निदान नहीं है।",
   "results.incT": "अनिर्णीत",
   "results.incB": "शब्द कम हैं या अनिश्चितता अधिक है। दूसरे दिन दोहराएँ।",
+  "results.invT": "अमान्य जाँच — दोहराएँ",
+  "results.invB": "लगभग हर बार एक ही बटन दबाया गया, या शब्द पढ़ने के लिए बहुत तेज़ी से दबाया गया। इस जाँच से बच्चे के पढ़ने के बारे में कुछ पता नहीं चलता।",
+  "results.lowAcc": "सही उत्तर अनुमान के स्तर के पास हैं। इसका कारण पढ़ने में गंभीर कठिनाई हो सकती है, या बच्चा समझा नहीं या ध्यान नहीं दे पाया। इस संकेत पर कदम उठाने से पहले समझ जाँचें और जाँच एक बार दोहराएँ।",
+  "results.hiddenT": "सहेजा गया — परिणाम छिपा है",
+  "results.hiddenB": "यह जाँच अध्ययन मोड में हुई, इसलिए संकेत और अंक यहाँ नहीं दिखाए जाते। पठन मूल्यांकन पूरा होने से पहले निर्यात की गई फ़ाइल न खोलें।",
   "results.notes": "शिक्षक टिप्पणी",
   "results.notesPh": "अवलोकन: अनुमान, अक्षर भ्रम, पारिवारिक इतिहास…",
   "results.print": "रिपोर्ट छापें",
@@ -691,14 +725,14 @@ const hi: Record<Key, string> = {
     "परिवार से «आपके बच्चे को डिस्लेक्सिया है» न कहें। केवल इसी संकेत से एक साल पीछे न रोकें।",
   "interpret.incDo":
     "शांत जगह पर दूसरे दिन दोहराएँ। बच्चा अस्वस्थ हो तो प्रतीक्षा करें। दो बार हो तो निगरानी मानें।",
+  "interpret.invDo": "असली और बनावटी शब्द फिर समझाएँ और किसी और दिन दोहराएँ। दूसरी बार भी अमान्य हो तो इस जाँच का उपयोग न करें; विशेष शिक्षक या SLP बच्चे का पठन अलग से देखें।",
   "interpret.sayTitle": "सहायक शब्द",
   "interpret.doTitle": "आगे आप क्या करें",
   "interpret.thetaTitle": "संख्या θ — सादी भाषा में",
   "interpret.thetaBody":
     "θ (थीटा) मौन शब्द पहचान का संक्षिप्त अंक है, आमतौर पर −३ से +३। शून्य इस शब्द-भंडार का औसत है। अधिक बेहतर। संकेत पहले से कक्षा के लिए अनुवाद है — अभिभावकों को θ समझाने की ज़रूरत नहीं।",
   "interpret.seTitle": "सटीकता (SE)",
-  "interpret.seBody":
-    "SE बताता है कंप्यूटर अभी कितना अनिश्चित है। लगभग ०.४० से कम इस पायलट के लिए काफी है। कम शब्द + बड़ा SE = अनिर्णीत — भेजने के बजाय दोहराएँ।",
+  "interpret.seBody": "SE बताता है कंप्यूटर अभी कितना अनिश्चित है। इस पायलट में हर जाँच में २४ शब्द हैं और SE लगभग ०.७० से कम नहीं हो सकता, इसलिए θ को अनुमान मानें। सीमा के पास वाला बच्चा दोबारा जाँच में दूसरी ओर आ सकता है।",
   "interpret.slowTitle": "धीमे पर अधिकतर सही",
   "interpret.slowBody":
     "शब्द पता हो सकते हैं, पर थकान या हिचक। टिप्पणी में «धीमे, सावधान» लिखें। संकेत का पालन करें। अगली जाँच में जल्दबाज़ी न करें।",
@@ -736,9 +770,9 @@ const hi: Record<Key, string> = {
   "protocol.s2b":
     "«एक शब्द दिखेगा। असली हो तो असली दबाएँ। बनावटी हो तो बनावटी। बोलकर नहीं पढ़ना।»",
   "protocol.s3t": "३. अभ्यास",
-  "protocol.s3b": "चार शब्द प्रतिक्रिया के साथ। न समझे तो एक बार दोहराएँ। फिर जाँच — प्रतिक्रिया नहीं।",
+  "protocol.s3b": "चार शब्द प्रतिक्रिया के साथ। एक ही दौर में चारों सही होने चाहिए। नहीं तो अभ्यास दोहराया जाता है, अधिकतम तीन दौर। फिर जाँच — प्रतिक्रिया नहीं।",
   "protocol.s4t": "४. जाँच के दौरान",
-  "protocol.s4b": "शब्द न पढ़ें। सिर न हिलाएँ। «कोशिश करो» कह सकते हैं। २०–२४ शब्द।",
+  "protocol.s4b": "शब्द न पढ़ें। सिर न हिलाएँ। «कोशिश करो» कह सकते हैं। २४ शब्द।",
   "protocol.s5t": "५. बाद में",
   "protocol.s5b":
     "बच्चे की सुनवाई से दूर संकेत पढ़ें। टिप्पणी लिखें। शोध के लिए CSV भेजें। यह लेबल नहीं है।",

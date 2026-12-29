@@ -44,4 +44,4 @@ npm run dev
 
 Open the printed local URL. `npm run build` produces the Vercel output.
 
-Protocol version: `ROAR-KA-pilot-2026.1`
+Protocol version: `ROAR-KA-pilot-2026.2`. See [CHANGELOG.md](CHANGELOG.md).

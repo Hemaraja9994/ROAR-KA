@@ -2,17 +2,26 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { WordTrial } from "@/components/word-trial";
 import { Button } from "@/components/ui/button";
-import { applyResponse, createCat, pickNext, shouldStop, type CatState } from "@/lib/cat";
+import { applyResponse, createCat, pickNext, type CatState } from "@/lib/cat";
 import { t } from "@/lib/i18n";
 import { getPractice, getTestBank } from "@/lib/items";
-import { accuracyOf, bandFromTheta } from "@/lib/scoring";
+import { accuracyOf, flagFor } from "@/lib/scoring";
 import { useApp } from "@/lib/store";
 import type { Item, ScreeningSession, Trial } from "@/lib/types";
-import { MAX_TEST_ITEMS, MIN_TEST_ITEMS, SE_STOP, wordClass } from "@/lib/types";
+import { PRACTICE_MAX_ROUNDS, PRACTICE_PASS, TEST_ITEMS, wordClass } from "@/lib/types";
 
 export const Route = createFileRoute("/test")({ component: TestPage });
 
-type Phase = "intro" | "practice" | "ready" | "testing" | "feedback";
+type Phase = "intro" | "practice" | "ready" | "repeat" | "failed" | "testing" | "feedback";
+
+function shuffled<T>(list: T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 
 export function TestPage() {
   const navigate = useNavigate();
@@ -24,6 +33,8 @@ export function TestPage() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [pIndex, setPIndex] = useState(0);
   const [pCorrect, setPCorrect] = useState(0);
+  const [pRound, setPRound] = useState(1);
+  const [practice, setPractice] = useState<Item[]>(() => (session ? getPractice(session.testLang) : []));
   const [feedback, setFeedback] = useState<{ ok: boolean; item: Item } | null>(null);
   const [item, setItem] = useState<Item | null>(null);
   const [cat, setCat] = useState<CatState | null>(null);
@@ -35,7 +46,6 @@ export function TestPage() {
 
   const uiLang = session?.uiLang ?? "en";
   const testLang = session?.testLang ?? "en";
-  const practice = session ? getPractice(session.testLang) : [];
 
   useEffect(() => {
     if (!session) {
@@ -58,9 +68,8 @@ export function TestPage() {
       theta: catNow.theta,
       se: catNow.se,
       accuracy: accuracyOf(trials),
-      band: bandFromTheta(catNow.theta, catNow.se, trials.length),
+      ...flagFor(catNow.theta, trials, s.testLang, s.child.grade),
       completedAt: new Date().toISOString(),
-      practiceCorrect: pCorrect,
     };
     upsert(next);
     void navigate({ to: "/results/$id", params: { id: s.id } });
@@ -80,10 +89,29 @@ export function TestPage() {
     setLocked(false);
     setFeedback(null);
     if (pIndex + 1 >= practice.length) {
-      setPhase("ready");
+      // The standard must be met within one round; the first score is kept for the export.
+      const passed = pCorrect >= PRACTICE_PASS;
+      upsert({
+        ...current,
+        practiceCorrect: pCorrect,
+        practiceFirst: pRound === 1 ? pCorrect : current.practiceFirst,
+        practiceRounds: pRound,
+        ...(passed || pRound < PRACTICE_MAX_ROUNDS
+          ? {}
+          : { status: "abandoned" as const, completedAt: new Date().toISOString() }),
+      });
+      setPhase(passed ? "ready" : pRound < PRACTICE_MAX_ROUNDS ? "repeat" : "failed");
       return;
     }
     setPIndex((i) => i + 1);
+    setPhase("practice");
+  }
+
+  function repeatPractice() {
+    setPractice(shuffled(getPractice(current.testLang)));
+    setPRound((n) => n + 1);
+    setPIndex(0);
+    setPCorrect(0);
     setPhase("practice");
   }
 
@@ -96,7 +124,7 @@ export function TestPage() {
     setAdmin([]);
     setAnswers([]);
     setPhase("testing");
-    upsert({ ...current, status: "testing" });
+    upsert({ ...current, trials: [], status: "testing" });
     startedAt.current = Date.now();
   }
 
@@ -125,7 +153,7 @@ export function TestPage() {
     setAdmin(nextAdmin);
     setAnswers(nextAns);
 
-    if (shouldStop(nextCat.nItems, nextCat.se, MIN_TEST_ITEMS, MAX_TEST_ITEMS, SE_STOP)) {
+    if (nextCat.nItems >= TEST_ITEMS) {
       finish(current, trials, nextCat, "complete");
       return;
     }
@@ -138,7 +166,7 @@ export function TestPage() {
   }
 
   const progress =
-    phase === "testing" && cat ? `${cat.nItems} ${t(uiLang, "common.of")} ${MAX_TEST_ITEMS}` : "";
+    phase === "testing" && cat ? `${cat.nItems} ${t(uiLang, "common.of")} ${TEST_ITEMS}` : "";
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -193,6 +221,26 @@ export function TestPage() {
           </p>
           <Button className="mt-8" size="lg" onClick={nextPractice}>
             {t(uiLang, "test.next")}
+          </Button>
+        </div>
+      ) : null}
+
+      {phase === "repeat" ? (
+        <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+          <h1 className="font-display text-3xl font-medium">{t(uiLang, "test.repeatT")}</h1>
+          <p className="mt-3 max-w-md text-ink-soft">{t(uiLang, "test.repeatB")}</p>
+          <Button className="mt-8" size="lg" onClick={repeatPractice}>
+            {t(uiLang, "test.repeat")}
+          </Button>
+        </div>
+      ) : null}
+
+      {phase === "failed" ? (
+        <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+          <h1 className="font-display text-3xl font-medium">{t(uiLang, "test.failT")}</h1>
+          <p className="mt-3 max-w-md text-ink-soft">{t(uiLang, "test.failB")}</p>
+          <Button className="mt-8" size="lg" onClick={() => void navigate({ to: "/records" })}>
+            {t(uiLang, "nav.records")}
           </Button>
         </div>
       ) : null}

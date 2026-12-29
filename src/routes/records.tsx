@@ -66,12 +66,14 @@ function RecordsPage() {
                 <span
                   className={cn(
                     "self-start rounded-md px-2 py-1 text-xs font-medium",
-                    s.band === "typical" && "bg-flag-low text-typical",
-                    s.band === "watch" && "bg-flag-mid text-watch",
-                    s.band === "refer" && "bg-flag-high text-refer",
-                    s.band === "inconclusive" && "bg-paper-2 text-dust",                  )}
+                    !s.studyMode && s.band === "typical" && "bg-flag-low text-typical",
+                    !s.studyMode && s.band === "watch" && "bg-flag-mid text-watch",
+                    !s.studyMode && s.band === "refer" && "bg-flag-high text-refer",
+                    (s.studyMode || s.band === "inconclusive" || s.band === "invalid") &&
+                      "bg-paper-2 text-dust",
+                  )}
                 >
-                  {s.band} · θ {round(s.theta, 1)}
+                  {s.studyMode ? t(uiLang, "results.hiddenT") : `${s.band} · θ ${round(s.theta, 1)}`}
                 </span>
                 <div className="flex gap-2">
                   <Button size="sm" variant="secondary" asChild>

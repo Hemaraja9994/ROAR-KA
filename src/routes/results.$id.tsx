@@ -5,9 +5,9 @@ import { Card } from "@/components/ui/card";
 import { Textarea, Label } from "@/components/ui/input";
 import { PageHero } from "@/components/ribbons";
 import { INTERPRET_FLAGS, bandClass, bandTitleKey, bandBodyKey } from "@/lib/bands";
-import { downloadText, trialLog } from "@/lib/export";
+import { downloadText, trialLog, trialLogName } from "@/lib/export";
 import { gradeLabel, t } from "@/lib/i18n";
-import { meanRt } from "@/lib/scoring";
+import { isLowAccuracy, meanRt } from "@/lib/scoring";
 import { useApp } from "@/lib/store";
 import { cn, round } from "@/lib/utils";
 
@@ -33,6 +33,7 @@ function ResultsPage() {
 
   const band = session.band;
   const rt = meanRt(session.trials);
+  const hidden = session.studyMode === true;
   const guide = INTERPRET_FLAGS.find((f) => f.band === band);
 
   return (
@@ -43,6 +44,13 @@ function ResultsPage() {
         lead={`${session.child.code} · ${t(uiLang, "screen.grade")} ${gradeLabel(uiLang, session.child.grade)} · ${t(uiLang, `lang.${session.testLang}`)}`}
       />
       <main className="enter mx-auto max-w-3xl px-4 py-8">
+        {hidden ? (
+          <Card className="p-5">
+            <h2 className="font-display text-2xl font-medium">{t(uiLang, "results.hiddenT")}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t(uiLang, "results.hiddenB")}</p>
+          </Card>
+        ) : (
+          <>
         <div className={cn("rounded-xl px-5 py-5 shadow-[var(--shadow-border)]", bandClass(band))}>
           <p className="text-xs font-medium uppercase tracking-widest opacity-80">
             {t(uiLang, "results.band")}
@@ -50,6 +58,12 @@ function ResultsPage() {
           <h2 className="mt-1 font-display text-2xl font-medium">{t(uiLang, bandTitleKey(band))}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed">{t(uiLang, bandBodyKey(band))}</p>
         </div>
+
+        {band === "refer" && isLowAccuracy(session.trials) ? (
+          <Card className="mt-4 p-5">
+            <p className="text-sm leading-relaxed text-ink-soft">{t(uiLang, "results.lowAcc")}</p>
+          </Card>
+        ) : null}
 
         {guide ? (
           <Card className="mt-5 space-y-4 p-5">
@@ -64,7 +78,7 @@ function ResultsPage() {
           </Card>
         ) : (
           <Card className="mt-5 p-5">
-            <p className="text-sm leading-relaxed text-ink-soft">{t(uiLang, "interpret.incDo")}</p>
+            <p className="text-sm leading-relaxed text-ink-soft">{t(uiLang, band === "invalid" ? "interpret.invDo" : "interpret.incDo")}</p>
             <Button className="mt-4" variant="secondary" asChild>
               <Link to="/interpret">{t(uiLang, "results.guide")}</Link>
             </Button>
@@ -87,6 +101,8 @@ function ResultsPage() {
           {t(uiLang, "results.time")}: {Math.round(rt)} {t(uiLang, "common.ms")}
         </p>
         <p className="mt-2 text-xs leading-relaxed text-dust">{t(uiLang, "results.thetaNote")}</p>
+          </>
+        )}
 
         <Card className="mt-6">
           <Label htmlFor="notes">{t(uiLang, "results.notes")}</Label>
@@ -99,13 +115,15 @@ function ResultsPage() {
         </Card>
 
         <div className="no-print mt-6 flex flex-wrap gap-3">
-          <Button onClick={() => window.print()}>
-            <Printer className="size-4" />
-            {t(uiLang, "results.print")}
-          </Button>
+          {hidden ? null : (
+            <Button onClick={() => window.print()}>
+              <Printer className="size-4" />
+              {t(uiLang, "results.print")}
+            </Button>
+          )}
           <Button
             variant="secondary"
-            onClick={() => downloadText(`${session.child.code}-trials.csv`, trialLog(session))}
+            onClick={() => downloadText(trialLogName(session), trialLog(session))}
           >
             <Download className="size-4" />
             {t(uiLang, "results.export")}

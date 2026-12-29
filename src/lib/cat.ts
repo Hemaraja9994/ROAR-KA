@@ -129,8 +129,3 @@ export function applyResponse(
     remaining: state.remaining.filter((i) => i.id !== item.id),
   };
 }
-
-export function shouldStop(nItems: number, se: number, minItems: number, maxItems: number, seStop: number): boolean {
-  if (nItems >= maxItems) return true;
-  return nItems >= minItems && se <= seStop;
-}

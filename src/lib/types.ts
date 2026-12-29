@@ -24,7 +24,10 @@ export type Sex = "girl" | "boy" | "unspecified";
 
 export type Grade = "lkg" | "ukg" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
 
-export type RiskBand = "typical" | "watch" | "refer" | "inconclusive";
+export type RiskBand = "typical" | "watch" | "refer" | "inconclusive" | "invalid";
+
+/** Why a finished test cannot be interpreted. */
+export type InvalidReason = "one-sided" | "too-fast";
 
 export type SessionStatus = "draft" | "practice" | "testing" | "complete" | "abandoned";
 
@@ -80,7 +83,14 @@ export interface ScreeningSession {
   consent: boolean;
   status: SessionStatus;
   trials: Trial[];
+  /** Practice items right in the last practice round (of PRACTICE_N). */
   practiceCorrect: number;
+  /** Practice items right in the first round, before any repeat. */
+  practiceFirst?: number;
+  practiceRounds?: number;
+  /** Result was hidden from the teacher and assessor on this device. */
+  studyMode?: boolean;
+  invalidReason?: InvalidReason;
   theta: number;
   se: number;
   accuracy: number;
@@ -88,9 +98,15 @@ export interface ScreeningSession {
   notes: string;
 }
 
-export const PROTOCOL_VERSION = "ROAR-KA-pilot-2026.1";
+export const PROTOCOL_VERSION = "ROAR-KA-pilot-2026.2";
 
-export const MIN_TEST_ITEMS = 20;
-export const MAX_TEST_ITEMS = 24;
-export const SE_STOP = 0.5;
+/**
+ * Every test has this many words. The earlier "stop when SE reaches 0.5" rule was
+ * removed because it could never operate: the lowest SE possible with 24 items of
+ * this kind is about 0.70. The final length will be set from the Phase 2 data.
+ */
+export const TEST_ITEMS = 24;
 export const PRACTICE_N = 4;
+/** Practice items that must be right in one round before the test can start. */
+export const PRACTICE_PASS = 4;
+export const PRACTICE_MAX_ROUNDS = 3;
